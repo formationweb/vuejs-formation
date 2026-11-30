@@ -11,25 +11,28 @@
     </ul>
 </template>
 
-<script lang="ts">
-export default {
-    props: {
-        userName: {
-            type: String,
-            required: true
-        }
-    },
-    emits: ['onSearch'],
-    data() {
-        return {
-           localUserName: this.userName,
-           names: ['ana', 'ben', 'jim']
-        }
-    },
-    methods: {
-        search() {
-            this.$emit('onSearch', this.localUserName)
-        }
-    }
+<script setup lang="ts">
+import { ref } from 'vue';
+
+// defineProps({
+//     userName: {
+//         type: String,
+//         required: true
+//     }
+// }) // écriture JS
+
+const props = defineProps<{
+    userName: string
+}>() // écriture JS/TS
+
+const emits = defineEmits<{
+    onSearch: [string]
+}>()
+
+const names = ref(['ana', 'ben', 'jim'])
+const localUserName = ref(props.userName)
+
+function search() {
+    emits('onSearch', localUserName.value)
 }
 </script>
