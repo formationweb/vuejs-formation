@@ -4,10 +4,13 @@
 </template>
 
 <script lang="ts">
+import type { User } from '../core/interfaces/user.ts';
 import UserCard from './UserCard.vue';
 
 export default {
-    data() {
+    data(): {
+        users: User[]
+    } {
         return {
             users: [
                 {
