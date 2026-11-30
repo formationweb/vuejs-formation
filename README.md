@@ -1,1 +1,1 @@
-<Navbar></Navbar>
+<Navbar title="Mon App"></Navbar>
