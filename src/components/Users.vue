@@ -6,23 +6,26 @@
         <option v-for="ext in extensions" :key="ext">{{ ext }}</option>
     </select>
 
-    <UserCard v-for="u in usersFiltered" :user="u" :key="u.id">
-        <template #header>
-            <header>entête</header>
-        </template>
-        <template #default>
-                contenu
-        </template>
-        <template #footer="{ active, name }">
-            <footer>L'utilisateur {{ name }} est {{ active }}</footer>
-        </template>
-    </UserCard>
+    <Loader :loading="false">
+        <UserCard v-for="u in usersFiltered" :user="u" :key="u.id">
+            <template #header>
+                <header>entête</header>
+            </template>
+            <template #default>
+                    contenu
+            </template>
+            <template #footer="{ active, name }">
+                <footer>L'utilisateur {{ name }} est {{ active }}</footer>
+            </template>
+        </UserCard>
+    </Loader>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import type { User } from '../core/interfaces/user.ts';
 import UserCard from './UserCard.vue';
+import Loader from '../atomics/Loader.vue';
 
 const extensions = ref(['tv', 'biz', 'io', 'me']);
 const extSelected = ref('')
