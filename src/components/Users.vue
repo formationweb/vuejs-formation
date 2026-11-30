@@ -1,8 +1,11 @@
 <template>
     <h1>Utilisateurs</h1>
+    <UserCard v-for="u in users" :user="u" :key="u.id" />
 </template>
 
 <script lang="ts">
+import UserCard from './UserCard.vue';
+
 export default {
     data() {
         return {
@@ -239,6 +242,9 @@ export default {
                 }
             ]
         }
+    },
+    components: {
+        UserCard
     }
 }
 </script>
