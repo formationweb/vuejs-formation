@@ -6,7 +6,17 @@
         <option v-for="ext in extensions" :key="ext">{{ ext }}</option>
     </select>
 
-    <UserCard v-for="u in usersFiltered" :user="u" :key="u.id" />
+    <UserCard v-for="u in usersFiltered" :user="u" :key="u.id">
+        <template #header>
+            <header>entête</header>
+        </template>
+        <template #default>
+                contenu
+        </template>
+        <template #footer="{ active, name }">
+            <footer>L'utilisateur {{ name }} est {{ active }}</footer>
+        </template>
+    </UserCard>
 </template>
 
 <script setup lang="ts">
