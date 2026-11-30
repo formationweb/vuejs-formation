@@ -1,13 +1,21 @@
 <template>
     <h1>Utilisateurs</h1>
-    <UserCard v-for="u in users" :user="u" :key="u.id" />
+
+    <select v-model="extSelected">
+        <option value="">Tous</option>
+        <option v-for="ext in extensions" :key="ext">{{ ext }}</option>
+    </select>
+
+    <UserCard v-for="u in usersFiltered" :user="u" :key="u.id" />
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import type { User } from '../core/interfaces/user.ts';
 import UserCard from './UserCard.vue';
 
+const extensions = ref(['tv', 'biz', 'io', 'me']);
+const extSelected = ref('')
 const users = ref<User[]>([
     {
         "id": 1,
@@ -240,4 +248,10 @@ const users = ref<User[]>([
         }
     }
 ])
+const usersFiltered = computed(() => {
+    if (!extSelected.value) {
+        return users.value
+    }
+    return users.value.filter(user => user.email.endsWith(extSelected.value))
+})
 </script>
