@@ -5,10 +5,14 @@ import App from './App.vue'
 import { router } from './router.ts'
 import { createVuetify } from 'vuetify'
 import { createVuetifyOptions } from '@cnamts/synapse/vuetifyOptions'
+import { UserService } from './core/services/user.ts'
+import { USER_SERVICE_TOKEN } from './tokens.ts'
 
 const app = createApp(App)
 
 app.use(router)
 app.use(createVuetify(createVuetifyOptions()))
+
+app.provide(USER_SERVICE_TOKEN, new UserService())
 
 app.mount('#app')
