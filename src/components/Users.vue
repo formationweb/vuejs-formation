@@ -9,7 +9,7 @@
     </select>
 
     <Loader :loading="loading">
-        <!-- <UserCard v-for="u in usersFiltered" :user="u" :key="u.id">
+        <UserCard v-for="u in usersFiltered" :user="u" :key="u.id" @onDelete="deleteUser">
             <template #header>
                 <header>entête</header>
             </template>
@@ -19,9 +19,9 @@
             <template #footer="{ active, name }">
                 <footer>L'utilisateur {{ name }} est {{ active }}</footer>
             </template>
-        </UserCard> -->
+        </UserCard>
 
-        <PaginatedTable :headers="[
+        <!-- <PaginatedTable :headers="[
             {
                 text: 'Nom',
                 value: 'name'
@@ -31,8 +31,7 @@
                 value: 'email'
             }
         ]" :items="users" :items-per-page="5">
-
-        </PaginatedTable>
+        </PaginatedTable> -->
     </Loader>
 </template>
 
@@ -45,8 +44,10 @@ import Opacity from '../atomics/Opacity.vue';
 import { useExtensionFilter } from '../composables/useExtensionFilter.ts';
 import { PaginatedTable } from '@cnamts/synapse';
 import { useFetchUsers } from '../composables/useFetchUsers.ts';
+import { useUserManage } from '../composables/useUserManage.ts';
 
 const { users, getAllUsers, loading } = useFetchUsers()
+const { deleteUser } = useUserManage(users)
 const { extensions, extSelected, usersFiltered } = useExtensionFilter(users)
 
 const parentOpacity = ref(0.2)

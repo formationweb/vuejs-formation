@@ -7,4 +7,7 @@ export class UserService {
         const res = await fetch(URL);
         return await res.json();
     }
+    async delete(id: number): Promise<void> {
+        await fetch(URL + '/' + id, { method: 'DELETE' });
+    }
 }
