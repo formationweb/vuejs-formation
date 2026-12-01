@@ -1,6 +1,8 @@
 <template>
     <h1>Utilisateurs</h1>
 
+    <Opacity :opacity="parentOpacity" color="black" @change="console.log" />
+
     <select v-model="extSelected">
         <option value="">Tous</option>
         <option v-for="ext in extensions" :key="ext">{{ ext }}</option>
@@ -26,6 +28,7 @@ import { computed, ref } from 'vue';
 import type { User } from '../core/interfaces/user.ts';
 import UserCard from './UserCard.vue';
 import Loader from '../atomics/Loader.vue';
+import Opacity from '../atomics/Opacity.vue';
 
 const extensions = ref(['tv', 'biz', 'io', 'me']);
 const extSelected = ref('')
@@ -267,4 +270,10 @@ const usersFiltered = computed(() => {
     }
     return users.value.filter(user => user.email.endsWith(extSelected.value))
 })
+
+const parentOpacity = ref(0.2)
+
+setTimeout(() => {
+    parentOpacity.value = 0.7
+}, 1000)
 </script>
