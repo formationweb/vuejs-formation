@@ -19,6 +19,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { useSearch } from '../composables/useSearch';
 
 // defineProps({
 //     userName: {
@@ -35,15 +36,7 @@ const emits = defineEmits<{
     onSearch: [string]
 }>()
 
-const names = ref(['ana', 'ben', 'jim'])
-const localUserName = ref(props.userName)
-const namesFiltered = computed(() => {
-    return names.value.filter(name => name.includes(localUserName.value))
-})
-
-function search() {
-    emits('onSearch', localUserName.value)
-}
+const { localUserName, search, namesFiltered } = useSearch(props, emits)
 </script>
 
 <style scoped>
