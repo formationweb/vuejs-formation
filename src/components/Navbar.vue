@@ -15,11 +15,18 @@
     <div :style="{ color: 'red', fontWeight: 'bold' }">
         un texte
     </div>
+
+    <!-- <RouterLink :to="{ name: 'loginPage' }" custom v-slot="router">
+        <button @click="router.navigate">Se connecter</button>
+    </RouterLink> -->
+
+    <button @click="router.push({ name: 'loginPage' })">Se connecter</button>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useSearch } from '../composables/useSearch';
+import { useRouter } from 'vue-router';
 
 // defineProps({
 //     userName: {
@@ -27,6 +34,8 @@ import { useSearch } from '../composables/useSearch';
 //         required: true
 //     }
 // }) // écriture JS
+
+const router = useRouter()
 
 const props = defineProps<{
     userName: string
