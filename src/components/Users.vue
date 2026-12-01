@@ -8,7 +8,7 @@
         <option v-for="ext in extensions" :key="ext">{{ ext }}</option>
     </select>
 
-    <Loader :loading="false">
+    <Loader :loading="loading">
         <!-- <UserCard v-for="u in usersFiltered" :user="u" :key="u.id">
             <template #header>
                 <header>entête</header>
@@ -44,22 +44,12 @@ import Loader from '../atomics/Loader.vue';
 import Opacity from '../atomics/Opacity.vue';
 import { useExtensionFilter } from '../composables/useExtensionFilter.ts';
 import { PaginatedTable } from '@cnamts/synapse';
+import { useFetchUsers } from '../composables/useFetchUsers.ts';
 
-const users = ref<User[]>([])
+const { users, getAllUsers, loading } = useFetchUsers()
 const { extensions, extSelected, usersFiltered } = useExtensionFilter(users)
 
 const parentOpacity = ref(0.2)
-
-async function getAllUsers() {
-    try {
-        const res = await fetch('https://jsonplaceholder.typicode.com/users')
-        const data = await res.json()
-        users.value = data
-    }
-    catch (err) {
-        console.log(err)
-    }
-}
 
 getAllUsers()
 
