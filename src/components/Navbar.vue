@@ -1,7 +1,7 @@
 <template>
     <h1>Navbar</h1>
-    <input type="text" v-model="localUserName">
-    <button @click="search" v-if="localUserName != ''">Rechercher</button>
+    <v-input type="text" v-model="localUserName"></v-input>
+    <v-btn @click="search" v-if="localUserName != ''">Rechercher</v-btn>
     <div v-else>Vide</div>
 
     <ul>
@@ -20,7 +20,7 @@
         <button @click="router.navigate">Se connecter</button>
     </RouterLink> -->
 
-    <button @click="router.push({ name: 'loginPage' })">Se connecter</button>
+    <v-btn @click="router.push({ name: 'loginPage' })">Se connecter</v-btn>
 </template>
 
 <script setup lang="ts">

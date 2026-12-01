@@ -1,3 +1,10 @@
+<script setup lang="ts">
+import { PageContainer } from '@cnamts/synapse';
+
+</script>
+
 <template>
-  <RouterView />
+  <PageContainer>
+    <RouterView />
+  </PageContainer>
 </template>
