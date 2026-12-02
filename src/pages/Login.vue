@@ -1,52 +1,28 @@
 <template>
     <h1 id="login-title">Login</h1>
 
-    <!-- <div v-if="formInvalid && submitting">
-        Formulaire invalide
-    </div> -->
-
-    <form @submit.prevent="submit(login)" novalidate ref="form">
+    <form @submit.prevent="login">
         <label for="email">Email</label>
-        <input type="text" name="email" id="email" required>
+        <input type="text" id="email" v-model="email" v-bind="emailAttrs">
 
         <label for="password">Mot de passe</label>
-        <input type="password" name="password" id="password">
+        <input type="password" id="password" v-model="password" v-bind="passwordAttrs">
 
         <button>Se connecter</button>
-        <button @click="reset">Reset</button>
     </form>
 </template>
 
 <script setup lang="ts">
-import { useForm } from '../composables/useForm';
+import { useForm } from 'vee-validate';
 
-// import { computed, reactive, ref } from 'vue';
+const { handleSubmit, defineField } = useForm()
 
-// const form = reactive({
-//     email: '',
-//     password: ''
-// })
-
-// const submitting = ref(false)
-
-// const formInvalid = computed(() => {
-//     return form.email == '' || form.password == '' 
-// })
-
-// const passwordLength = computed(() => {
-//     return form.password.length;
-//   });
-
-// function login() {
-//     submitting.value = true
-//     console.log({ ...form })
-// }
-
-const { submit, reset } = useForm()
-
-function login(values: Record<string, any>) {
+const login = handleSubmit((values) => {
     console.log(values)
-}
+})
+
+const [email, emailAttrs] = defineField('email')
+const [password, passwordAttrs] = defineField('password')
 </script>
 
 
