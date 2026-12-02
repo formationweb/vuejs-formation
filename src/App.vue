@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { PageContainer } from '@cnamts/synapse';
+import Draw from './components/Draw.vue';
 
 </script>
 
@@ -7,4 +8,5 @@ import { PageContainer } from '@cnamts/synapse';
   <PageContainer>
     <RouterView />
   </PageContainer>
+  <!-- <Draw /> -->
 </template>

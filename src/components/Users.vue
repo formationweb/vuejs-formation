@@ -52,7 +52,7 @@ const { extensions, extSelected, usersFiltered } = useExtensionFilter(users)
 
 const parentOpacity = ref(0.2)
 
-getAllUsers()
+ getAllUsers()
 
 setTimeout(() => {
     parentOpacity.value = 0.7
