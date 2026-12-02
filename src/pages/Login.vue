@@ -1,42 +1,51 @@
 <template>
     <h1 id="login-title">Login</h1>
 
-    <div v-if="formInvalid && submitting">
+    <!-- <div v-if="formInvalid && submitting">
         Formulaire invalide
-    </div>
+    </div> -->
 
-    <form @submit.prevent="login" novalidate>
+    <form @submit.prevent="submit(login)" novalidate ref="form">
         <label for="email">Email</label>
-        <input type="text" name="email" id="email" v-model="form.email" required>
+        <input type="text" name="email" id="email" required>
 
         <label for="password">Mot de passe</label>
-        <input type="password" name="password" id="password" v-model="form.password">
+        <input type="password" name="password" id="password">
 
         <button>Se connecter</button>
+        <button @click="reset">Reset</button>
     </form>
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue';
+import { useForm } from '../composables/useForm';
 
-const form = reactive({
-    email: '',
-    password: ''
-})
+// import { computed, reactive, ref } from 'vue';
 
-const submitting = ref(false)
+// const form = reactive({
+//     email: '',
+//     password: ''
+// })
 
-const formInvalid = computed(() => {
-    return form.email == '' || form.password == '' 
-})
+// const submitting = ref(false)
 
-const passwordLength = computed(() => {
-    return form.password.length;
-  });
+// const formInvalid = computed(() => {
+//     return form.email == '' || form.password == '' 
+// })
 
-function login() {
-    submitting.value = true
-    console.log({ ...form })
+// const passwordLength = computed(() => {
+//     return form.password.length;
+//   });
+
+// function login() {
+//     submitting.value = true
+//     console.log({ ...form })
+// }
+
+const { submit, reset } = useForm()
+
+function login(values: Record<string, any>) {
+    console.log(values)
 }
 </script>
 
