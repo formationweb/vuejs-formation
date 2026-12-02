@@ -1,6 +1,6 @@
 <template>
     <h1 id="login-title">Login</h1>
-
+    
     <div v-show="!meta.valid">
         Formulaire invalide
         <div v-for="(value, key) in errors" v-show="value">
@@ -21,7 +21,13 @@
 
 <script setup lang="ts">
 import { useForm } from 'vee-validate';
+import { inject } from 'vue';
 import { object, string } from 'yup';
+import { AUTH_SERVICE_TOKEN, USER_SERVICE_TOKEN } from '../tokens';
+import { UserService } from '../core/services/user';
+import { useAuthStore } from '../stores/auth';
+import type { AuthService, LoginPayload } from '../core/services/auth';
+import { storeToRefs } from 'pinia';
 
 function domainValidator(domainName: string) {
     return (value: string) => {
@@ -37,8 +43,13 @@ const { handleSubmit, defineField, meta, errors } = useForm({
     })
 })
 
-const login = handleSubmit((values) => {
-    console.log(values)
+const authService = inject<AuthService>(AUTH_SERVICE_TOKEN)
+const authStore = useAuthStore()
+const { token } = storeToRefs(authStore)
+
+const login = handleSubmit(async (values) => {
+    const res = await authService?.login(values as LoginPayload)
+    if (res) authStore.setToken(res.token)
 })
 
 const [email, emailAttrs] = defineField('email')
