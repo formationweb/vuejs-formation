@@ -8,6 +8,18 @@
         <option v-for="ext in extensions" :key="ext">{{ ext }}</option>
     </select>
 
+    <form @submit.prevent="createUserSubmit">
+        <label for="email">Email</label>
+        <input type="text" id="email" v-model="email" v-bind="emailAttrs" required>
+
+        <label for="name">Nom</label>
+        <input type="text" id="name" v-model="name" v-bind="nameAttrs">
+
+        <button :disabled="loadingUserCreate">
+            {{ loadingUserCreate ? 'Chargement' : 'Créer utilisateur' }}
+        </button>
+    </form>
+
     <Loader :loading="loading">
         <UserCard v-for="u in usersFiltered" :user="u" :key="u.id" @onDelete="deleteUser">
             <template #header>
@@ -45,16 +57,31 @@ import { useExtensionFilter } from '../composables/useExtensionFilter.ts';
 import { PaginatedTable } from '@cnamts/synapse';
 import { useFetchUsers } from '../composables/useFetchUsers.ts';
 import { useUserManage } from '../composables/useUserManage.ts';
+import { useForm } from 'vee-validate';
+import { object, string } from 'yup';
+import type { UserPayload } from '../core/services/user.ts';
 
 const { users, getAllUsers, loading } = useFetchUsers()
-const { deleteUser } = useUserManage(users)
+const { deleteUser, createUser, loadingUserCreate } = useUserManage(users)
 const { extensions, extSelected, usersFiltered } = useExtensionFilter(users)
 
 const parentOpacity = ref(0.2)
 
  getAllUsers()
 
-setTimeout(() => {
-    parentOpacity.value = 0.7
-}, 1000)
+
+const { handleSubmit, defineField, meta, resetForm } = useForm({
+    validationSchema: object({
+        email: string().required('Email obligatoire'),
+        name: string().required()
+    })
+})
+
+const createUserSubmit = handleSubmit(async (values) => {
+    await createUser(values as UserPayload)
+    resetForm()
+})
+
+const [email, emailAttrs] = defineField('email')
+const [name, nameAttrs] = defineField('name')
 </script>

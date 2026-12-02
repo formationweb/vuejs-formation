@@ -1,4 +1,5 @@
 import '@cnamts/synapse/synapse.css'
+import '@picocss/pico/css/pico.min.css'
 import 'vuetify/styles'
 import { createApp } from 'vue'
 import App from './App.vue'

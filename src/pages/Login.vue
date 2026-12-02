@@ -44,10 +44,3 @@ const login = handleSubmit((values) => {
 const [email, emailAttrs] = defineField('email')
 const [password, passwordAttrs] = defineField('password')
 </script>
-
-
-<style scoped>
-input {
-    border: 1px solid black;
-}
-</style>
