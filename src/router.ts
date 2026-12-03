@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory } from "vue-router";
-import Users from "./components/Users.vue";
 import Login from "./pages/Login.vue";
 import Main from "./layouts/Main.vue";
 import { useAuthStore } from "./stores/auth.ts";
@@ -17,7 +16,7 @@ export const router = createRouter({
             children: [
                 {
                     path: '',
-                    component: Users,
+                    component: () => import('./components/Users.vue'),
                      name: 'home'
                 },
                 {
