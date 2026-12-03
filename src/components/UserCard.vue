@@ -8,12 +8,18 @@
         <input type="checkbox" v-model="isActive">
         <slot name="footer" :active="isActive" v-bind="user"></slot>
         <button @click="emits('onDelete', user.id)">Supprimer</button>
+        <button 
+        @click="router.push({ 
+            name: 'userEditPage', 
+            params: { id: user.id } 
+        })">Modifier</button>
     </article>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue';
 import type { User } from '../core/interfaces/user';
+import { useRouter } from 'vue-router';
 
 defineProps<{
     user: User
@@ -22,6 +28,8 @@ defineProps<{
 const emits = defineEmits<{
     onDelete: [number]
 }>()
+
+const router = useRouter()
 
 const isActive = ref(false)
 </script>
