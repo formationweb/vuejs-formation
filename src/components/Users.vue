@@ -15,7 +15,7 @@
         <label for="name">Nom</label>
         <input type="text" id="name" v-model="name" v-bind="nameAttrs">
 
-        <button :disabled="loadingUserCreate">
+        <button :disabled="loadingUserCreate" id="btn-create">
             {{ loadingUserCreate ? 'Chargement' : 'Créer utilisateur' }}
         </button>
     </form>
