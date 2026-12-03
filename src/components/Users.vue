@@ -60,8 +60,12 @@ import { useUserManage } from '../composables/useUserManage.ts';
 import { useForm } from 'vee-validate';
 import { object, string } from 'yup';
 import type { UserPayload } from '../core/services/user.ts';
+import { useUserStore } from '../stores/user.ts';
+import { storeToRefs } from 'pinia';
 
-const { users, getAllUsers, loading } = useFetchUsers()
+const userStore = useUserStore()
+const { users } = storeToRefs(userStore) 
+const { getAllUsers, loading } = useFetchUsers()
 const { deleteUser, createUser, loadingUserCreate } = useUserManage(users)
 const { extensions, extSelected, usersFiltered } = useExtensionFilter(users)
 
