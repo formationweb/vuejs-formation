@@ -31,9 +31,17 @@ export function useUserManage() {
         }
     }
 
+    async function updateUser(id: number, payload: UserPayload) {
+        const user = await userService?.update(id, payload)
+        if (user) {
+            userStore.setCurrentUser(user)
+        }
+    }
+
     return {
         deleteUser,
         createUser,
+        updateUser,
         getUser,
         loadingUserCreate
     }

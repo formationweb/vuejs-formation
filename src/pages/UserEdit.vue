@@ -19,9 +19,10 @@ import { useUserStore } from '../stores/user';
 import { storeToRefs } from 'pinia';
 import { useForm } from 'vee-validate';
 import { watchEffect } from 'vue';
+import type { UserPayload } from '../core/services/user';
 
 const { params } = useRoute()
-const { getUser } = useUserManage()
+const { getUser, updateUser } = useUserManage()
 const userStore = useUserStore()
 const { userModifying } = storeToRefs(userStore)
 const userId = params.id !== undefined ? +params.id : null
@@ -35,7 +36,7 @@ run()
 const { handleSubmit, defineField, setValues } = useForm()
 
 const editUserSubmit = handleSubmit(async (values) => {
-    
+    await updateUser(userModifying.value.id, values as UserPayload)
 })
 
 const [email, emailAttrs] = defineField('email')
