@@ -11,13 +11,17 @@ const URL = "https://jsonplaceholder.typicode.com/users";
 export class UserService {
   async getAll(): Promise<User[]> {
     const res = await axios.get(URL);
-    return res.data
+    return res.data;
   }
   async delete(id: number): Promise<void> {
-    await axios.delete(URL + "/" + id)
+    await axios.delete(URL + "/" + id);
   }
   async create(payload: UserPayload): Promise<User> {
-    const res = await axios.post(URL, payload)
-    return res.data
+    const res = await axios.post(URL, payload);
+    return res.data;
+  }
+  async get(id: number): Promise<User> {
+    const res = await axios.get(URL + "/" + id);
+    return res.data;
   }
 }

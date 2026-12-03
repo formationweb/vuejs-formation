@@ -36,12 +36,17 @@ function domainValidator(domainName: string) {
     }
 }
 
-const { handleSubmit, defineField, meta, errors } = useForm({
+const { handleSubmit, defineField, meta, errors, setValues } = useForm({
     validationSchema: object({
         email: string().required('Email obligatoire').min(5).email()
             .test('domain', 'Domain interdit', domainValidator('gmail.com')),
         password: string().required()
     })
+})
+
+setValues({
+    email: 'dodzzd@aa.net',
+    password: 'dzdz'
 })
 
 const authService = inject<AuthService>(AUTH_SERVICE_TOKEN)

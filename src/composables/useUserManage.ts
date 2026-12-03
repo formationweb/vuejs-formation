@@ -24,9 +24,17 @@ export function useUserManage() {
         loadingUserCreate.value = false
     }
 
+    async function getUser(id: number) {
+        const user = await userService?.get(id)
+        if (user) {
+            userStore.setCurrentUser(user)
+        }
+    }
+
     return {
         deleteUser,
         createUser,
+        getUser,
         loadingUserCreate
     }
 }
