@@ -66,7 +66,7 @@ import { storeToRefs } from 'pinia';
 const userStore = useUserStore()
 const { users } = storeToRefs(userStore) 
 const { getAllUsers, loading } = useFetchUsers()
-const { deleteUser, createUser, loadingUserCreate } = useUserManage(users)
+const { deleteUser, createUser, loadingUserCreate } = useUserManage()
 const { extensions, extSelected, usersFiltered } = useExtensionFilter(users)
 
 const parentOpacity = ref(0.2)

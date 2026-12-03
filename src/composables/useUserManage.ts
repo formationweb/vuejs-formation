@@ -3,21 +3,23 @@ import type { User } from "../core/interfaces/user";
 import { USER_SERVICE_TOKEN } from "../tokens";
 import type { UserPayload, UserService } from "../core/services/user";
 import { ref } from "vue";
+import { useUserStore } from "../stores/user";
 
-export function useUserManage(users: Ref<User[]>) {
+export function useUserManage() {
     const userService = inject<UserService>(USER_SERVICE_TOKEN)
     const loadingUserCreate = ref(false)
+    const userStore = useUserStore()
 
     async function deleteUser(id: number) {
         await userService?.delete(id)
-        users.value = users.value.filter(user => user.id != id)
+        userStore.removeUser(id)
     }
 
     async function createUser(payload: UserPayload) {
         loadingUserCreate.value = true
         const user = await userService?.create(payload)
         if (user) {
-            users.value = [...users.value, user]
+            userStore.addUser(user)
         }
         loadingUserCreate.value = false
     }
