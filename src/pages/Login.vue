@@ -28,6 +28,7 @@ import { UserService } from '../core/services/user';
 import { useAuthStore } from '../stores/auth';
 import type { AuthService, LoginPayload } from '../core/services/auth';
 import { storeToRefs } from 'pinia';
+import { useRouter } from 'vuetify/lib/composables/router.mjs';
 
 function domainValidator(domainName: string) {
     return (value: string) => {
@@ -46,10 +47,12 @@ const { handleSubmit, defineField, meta, errors } = useForm({
 const authService = inject<AuthService>(AUTH_SERVICE_TOKEN)
 const authStore = useAuthStore()
 const { token } = storeToRefs(authStore)
+const router = useRouter()
 
 const login = handleSubmit(async (values) => {
     const res = await authService?.login(values as LoginPayload)
     if (res) authStore.setToken(res.token)
+    router?.push({ name: 'home' })
 })
 
 const [email, emailAttrs] = defineField('email')

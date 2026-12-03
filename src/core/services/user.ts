@@ -1,3 +1,4 @@
+import axios from "axios";
 import type { User } from "../interfaces/user";
 
 export type UserPayload = {
@@ -9,18 +10,14 @@ const URL = "https://jsonplaceholder.typicode.com/users";
 
 export class UserService {
   async getAll(): Promise<User[]> {
-    const res = await fetch(URL);
-    return await res.json();
+    const res = await axios.get(URL);
+    return res.data
   }
   async delete(id: number): Promise<void> {
-    await fetch(URL + "/" + id, { method: "DELETE" });
+    await axios.delete(URL + "/" + id)
   }
   async create(payload: UserPayload): Promise<User> {
-    const res = await fetch(URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    return await res.json()
+    const res = await axios.post(URL, payload)
+    return res.data
   }
 }

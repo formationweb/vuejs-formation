@@ -10,6 +10,7 @@ import { UserService } from './core/services/user.ts'
 import { AUTH_SERVICE_TOKEN, USER_SERVICE_TOKEN } from './tokens.ts'
 import { createPinia } from 'pinia'
 import { AuthService } from './core/services/auth.ts'
+import './interceptor.ts'
 
 const app = createApp(App)
 
